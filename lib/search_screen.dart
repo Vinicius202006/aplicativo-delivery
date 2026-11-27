@@ -23,7 +23,6 @@ class _SearchScreenState extends State<SearchScreen> {
       TextEditingController();
 
   int filtroSelecionado = 0;
-  int paginaSelecionada = 1;
 
   final List<String> filtros = [
     'Todos',
@@ -161,7 +160,7 @@ class _SearchScreenState extends State<SearchScreen> {
         ),
       ),
 
-      bottomNavigationBar: _navegacaoInferior(),
+
     );
   }
 
@@ -578,93 +577,6 @@ class _SearchScreenState extends State<SearchScreen> {
               ),
             ),
           ],
-        ),
-      ),
-    );
-  }
-
-  // ============ NAVEGACAO INFERIOR ============
-
-  Widget _navegacaoInferior() {
-    final itens = [
-      {
-        'icone': Icons.grid_view_rounded,
-        'titulo': 'Início',
-      },
-      {
-        'icone': Icons.search_rounded,
-        'titulo': 'Buscar',
-      },
-      {
-        'icone': Icons.receipt_long_outlined,
-        'titulo': 'Pedidos',
-      },
-      {
-        'icone': Icons.person_outline_rounded,
-        'titulo': 'Perfil',
-      },
-    ];
-
-    return Container(
-      decoration: BoxDecoration(
-        color: Colors.white,
-        border: const Border(
-          top: BorderSide(
-            color: Color(0xFFE8E8E8),
-          ),
-        ),
-        boxShadow: [
-          BoxShadow(
-            color: Colors.black.withOpacity(0.03),
-            blurRadius: 8,
-            offset: const Offset(0, -2),
-          ),
-        ],
-      ),
-      child: SafeArea(
-        top: false,
-        child: SizedBox(
-          height: 55,
-          child: Row(
-            children: List.generate(
-              itens.length,
-              (index) {
-                final selecionado =
-                    paginaSelecionada == index;
-
-                return Expanded(
-                  child: InkWell(
-                    onTap: () {
-                      setState(() {
-                        paginaSelecionada = index;
-                      });
-                    },
-                    child: Center(
-                      child: AnimatedContainer(
-                        duration:
-                            const Duration(milliseconds: 180),
-                        width: 57,
-                        height: 39,
-                        decoration: BoxDecoration(
-                          color: selecionado
-                              ? vermelho.withOpacity(0.10)
-                              : Colors.transparent,
-                          borderRadius: BorderRadius.circular(12),
-                        ),
-                        child: Icon(
-                          itens[index]['icone'] as IconData,
-                          color: selecionado
-                              ? vermelho
-                              : const Color(0xFF999999),
-                          size: 23,
-                        ),
-                      ),
-                    ),
-                  ),
-                );
-              },
-            ),
-          ),
         ),
       ),
     );

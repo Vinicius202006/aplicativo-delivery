@@ -1,6 +1,6 @@
 
 import 'package:flutter/material.dart';
-
+import 'navegacao_screen.dart';
 class Login extends StatefulWidget {
   const Login({super.key});
 
@@ -243,26 +243,13 @@ class _LoginState extends State<Login> {
                     height: 50,
                     child: ElevatedButton(
                       onPressed: () {
-                        if (emailController.text.trim().isEmpty ||
-                            senhaController.text.isEmpty) {
-                          ScaffoldMessenger.of(context).showSnackBar(
-                            const SnackBar(
-                              content: Text(
-                                'Preencha o e-mail e a senha.',
-                              ),
+                          Navigator.pushReplacement(
+                            context,
+                            MaterialPageRoute(
+                              builder: (context) => const NavegacaoScreen(),
                             ),
                           );
-                          return;
-                        }
-
-                        ScaffoldMessenger.of(context).showSnackBar(
-                          const SnackBar(
-                            content: Text(
-                              'Conecte a autenticação para continuar.',
-                            ),
-                          ),
-                        );
-                      },
+                        },
                       style: ElevatedButton.styleFrom(
                         backgroundColor: vermelho,
                         foregroundColor: Colors.white,

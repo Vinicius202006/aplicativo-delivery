@@ -18,7 +18,6 @@ class _HomeScreenState extends State<HomeScreen> {
   final Color cinza = const Color(0xFF777777);
 
   int categoriaSelecionada = 0;
-  int paginaSelecionada = 0;
 
   final TextEditingController pesquisaController =
       TextEditingController();
@@ -134,7 +133,7 @@ final List<Map<String, String>> banners = [
         ),
       ),
 
-      bottomNavigationBar: _navegacaoInferior(),
+
     );
   }
 
@@ -817,113 +816,5 @@ final List<Map<String, String>> banners = [
     );
   }
 
-  //============ NAVEGACAO INFERIOR ============
 
-  Widget _navegacaoInferior() {
-    final itens = [
-      {
-        'icone': Icons.home_rounded,
-        'titulo': 'Início',
-      },
-      {
-        'icone': Icons.search_rounded,
-        'titulo': 'Buscar',
-      },
-      {
-        'icone': Icons.receipt_long_outlined,
-        'titulo': 'Pedidos',
-      },
-      {
-        'icone': Icons.person_outline_rounded,
-        'titulo': 'Perfil',
-      },
-    ];
-
-    return Container(
-      decoration: BoxDecoration(
-        color: Colors.white,
-        border: const Border(
-          top: BorderSide(
-            color: Color(0xFFEEEEEE),
-          ),
-        ),
-        boxShadow: [
-          BoxShadow(
-            color: Colors.black.withOpacity(0.03),
-            blurRadius: 10,
-            offset: const Offset(0, -3),
-          ),
-        ],
-      ),
-      child: SafeArea(
-        top: false,
-        child: SizedBox(
-          height: 65,
-          child: Row(
-            children: List.generate(
-              itens.length,
-              (index) {
-                final selecionado =
-                    paginaSelecionada == index;
-
-                return Expanded(
-                  child: InkWell(
-                    onTap: () {
-                      setState(() {
-                        paginaSelecionada = index;
-                      });
-                    },
-                    child: Column(
-                      mainAxisAlignment:
-                          MainAxisAlignment.center,
-                      children: [
-                        AnimatedContainer(
-                          duration:
-                              const Duration(milliseconds: 180),
-                          padding:
-                              const EdgeInsets.symmetric(
-                            horizontal: 20,
-                            vertical: 5,
-                          ),
-                          decoration: BoxDecoration(
-                            color: selecionado
-                                ? vermelho.withOpacity(0.10)
-                                : Colors.transparent,
-                            borderRadius:
-                                BorderRadius.circular(14),
-                          ),
-                          child: Icon(
-                            itens[index]['icone'] as IconData,
-                            size: 23,
-                            color: selecionado
-                                ? vermelho
-                                : cinza,
-                          ),
-                        ),
-
-                        const SizedBox(height: 2),
-
-                        Text(
-                          itens[index]['titulo'] as String,
-                          style: TextStyle(
-                            fontSize: 9,
-                            fontWeight: selecionado
-                                ? FontWeight.bold
-                                : FontWeight.normal,
-                            color: selecionado
-                                ? vermelho
-                                : cinza,
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
-                );
-              },
-            ),
-          ),
-        ),
-      ),
-    );
-  }
 }

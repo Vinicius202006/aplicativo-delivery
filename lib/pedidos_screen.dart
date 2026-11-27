@@ -10,7 +10,6 @@ class PedidosScreen extends StatefulWidget {
 
 class _PedidosScreenState extends State<PedidosScreen> {
   int abaSelecionada = 0;
-  int itemSelecionado = 2;
 
   final Color vermelho = const Color(0xFFE53935);
   final Color vermelhoEscuro = const Color(0xFFC62828);
@@ -19,61 +18,61 @@ class _PedidosScreenState extends State<PedidosScreen> {
   final Color cinza = const Color(0xFF777777);
 
   final List<Map<String, dynamic>> pedidosEmAndamento = [
-  {
-    'numero': '#0001',
-    'restaurante': 'Mata Fome',
-    'status': 'Em preparo',
-    'previsao': '00:45',
-    'valor': '35,00',
-    'produtos': [
-      {
-        'nome': 'Hambúrguer',
-        'imagem': 'assets/hamburguer.jpg',
-      },
-      {
-        'nome': 'Pizza',
-        'imagem': 'assets/pizza.jpg',
-      },
-    ],
-  },
-  {
-    'numero': '#0002',
-    'restaurante': 'Snack House',
-    'status': 'Em preparo',
-    'previsao': '00:30',
-    'valor': '49,90',
-    'produtos': [
-      {
-        'nome': 'Sorvete',
-        'imagem': 'assets/sorvete.jpg',
-      },
-      {
-        'nome': 'Hambúrguer',
-        'imagem': 'assets/hamburguer.jpg',
-      },
-    ],
-  },
-];
+    {
+      'numero': '#0001',
+      'restaurante': 'Mata Fome',
+      'status': 'Em preparo',
+      'previsao': '00:45',
+      'valor': '35,00',
+      'produtos': [
+        {
+          'nome': 'Hambúrguer',
+          'imagem': 'assets/hamburguer.jpg',
+        },
+        {
+          'nome': 'Pizza',
+          'imagem': 'assets/pizza.jpg',
+        },
+      ],
+    },
+    {
+      'numero': '#0002',
+      'restaurante': 'Snack House',
+      'status': 'Em preparo',
+      'previsao': '00:30',
+      'valor': '49,90',
+      'produtos': [
+        {
+          'nome': 'Sorvete',
+          'imagem': 'assets/sorvete.jpg',
+        },
+        {
+          'nome': 'Hambúrguer',
+          'imagem': 'assets/hamburguer.jpg',
+        },
+      ],
+    },
+  ];
 
-final List<Map<String, dynamic>> pedidosAnteriores = [
-  {
-    'numero': '#0003',
-    'restaurante': 'Pizzaria Valett',
-    'status': 'Entregue',
-    'previsao': 'Finalizado',
-    'valor': '100,00',
-    'produtos': [
-      {
-        'nome': 'Pizza',
-        'imagem': 'assets/pizza.jpg',
-      },
-      {
-        'nome': 'Sorvete',
-        'imagem': 'assets/sorvete.jpg',
-      },
-    ],
-  },
-];
+  final List<Map<String, dynamic>> pedidosAnteriores = [
+    {
+      'numero': '#0003',
+      'restaurante': 'Pizzaria Valett',
+      'status': 'Entregue',
+      'previsao': 'Finalizado',
+      'valor': '100,00',
+      'produtos': [
+        {
+          'nome': 'Pizza',
+          'imagem': 'assets/pizza.jpg',
+        },
+        {
+          'nome': 'Sorvete',
+          'imagem': 'assets/sorvete.jpg',
+        },
+      ],
+    },
+  ];
 
   @override
   Widget build(BuildContext context) {
@@ -83,7 +82,6 @@ final List<Map<String, dynamic>> pedidosAnteriores = [
 
     return Scaffold(
       backgroundColor: fundo,
-
       body: SafeArea(
         child: Column(
           children: [
@@ -104,9 +102,7 @@ final List<Map<String, dynamic>> pedidosAnteriores = [
                       fontWeight: FontWeight.bold,
                     ),
                   ),
-
                   const SizedBox(height: 6),
-
                   Text(
                     'Meus pedidos',
                     style: TextStyle(
@@ -115,9 +111,7 @@ final List<Map<String, dynamic>> pedidosAnteriores = [
                       color: texto,
                     ),
                   ),
-
                   const SizedBox(height: 5),
-
                   Text(
                     'Acompanhe seus pedidos por aqui.',
                     style: TextStyle(
@@ -188,9 +182,6 @@ final List<Map<String, dynamic>> pedidosAnteriores = [
           ],
         ),
       ),
-
-      // NAVEGAÇÃO INFERIOR
-      bottomNavigationBar: _barraNavegacao(),
     );
   }
 
@@ -272,7 +263,6 @@ final List<Map<String, dynamic>> pedidosAnteriores = [
                   fontWeight: FontWeight.w500,
                 ),
               ),
-
               Container(
                 padding: const EdgeInsets.symmetric(
                   horizontal: 10,
@@ -311,55 +301,48 @@ final List<Map<String, dynamic>> pedidosAnteriores = [
           ),
 
           const SizedBox(height: 13),
-
           const Divider(height: 1),
-
           const SizedBox(height: 12),
 
           // PRODUTOS
-          // PRODUTOS
-Column(
-  children: List.generate(
-    (pedido['produtos'] as List).length,
-    (index) {
-      final produto = pedido['produtos'][index];
+          Column(
+            children: List.generate(
+              (pedido['produtos'] as List).length,
+              (index) {
+                final produto = pedido['produtos'][index];
 
-      return Padding(
-        padding: const EdgeInsets.only(bottom: 10),
-        child: Row(
-          children: [
-            ClipRRect(
-              borderRadius: BorderRadius.circular(10),
-              child: Image.asset(
-                produto['imagem'],
-                width: 55,
-                height: 55,
-                fit: BoxFit.cover,
-              ),
+                return Padding(
+                  padding: const EdgeInsets.only(bottom: 10),
+                  child: Row(
+                    children: [
+                      ClipRRect(
+                        borderRadius: BorderRadius.circular(10),
+                        child: Image.asset(
+                          produto['imagem'],
+                          width: 55,
+                          height: 55,
+                          fit: BoxFit.cover,
+                        ),
+                      ),
+                      const SizedBox(width: 12),
+                      Expanded(
+                        child: Text(
+                          '1x ${produto['nome']}',
+                          style: TextStyle(
+                            fontSize: 12,
+                            color: cinza,
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                );
+              },
             ),
-
-            const SizedBox(width: 12),
-
-            Expanded(
-              child: Text(
-                '1x ${produto['nome']}',
-                style: TextStyle(
-                  fontSize: 12,
-                  color: cinza,
-                ),
-              ),
-            ),
-          ],
-        ),
-      );
-    },
-  ),
-),
+          ),
 
           const SizedBox(height: 12),
-
           const Divider(height: 1),
-
           const SizedBox(height: 12),
 
           // PREVISÃO E VALOR
@@ -385,7 +368,6 @@ Column(
                   ),
                 ],
               ),
-
               Text(
                 'R\$ ${pedido['valor']}',
                 style: TextStyle(
@@ -405,9 +387,7 @@ Column(
               width: double.infinity,
               height: 43,
               child: ElevatedButton(
-                onPressed: () {
-                  
-                },
+                onPressed: () {},
                 style: ElevatedButton.styleFrom(
                   backgroundColor: vermelho,
                   foregroundColor: Colors.white,
@@ -426,78 +406,6 @@ Column(
               ),
             ),
         ],
-      ),
-    );
-  }
-
-  // BARRA DE NAVEGAÇÃO INFERIOR
-  Widget _barraNavegacao() {
-    final icones = [
-      Icons.grid_view_rounded,
-      Icons.search_rounded,
-      Icons.receipt_long_outlined,
-      Icons.person_outline_rounded,
-    ];
-
-    final nomes = [
-      'Início',
-      'Buscar',
-      'Pedidos',
-      'Perfil',
-    ];
-
-    return Container(
-      padding: const EdgeInsets.symmetric(
-        horizontal: 15,
-        vertical: 10,
-      ),
-      decoration: BoxDecoration(
-        color: Colors.white,
-        border: const Border(
-          top: BorderSide(color: Color(0xFFEAEAEA)),
-        ),
-        boxShadow: [
-          BoxShadow(
-            color: Colors.black.withOpacity(0.03),
-            blurRadius: 8,
-            offset: const Offset(0, -2),
-          ),
-        ],
-      ),
-      child: Row(
-        mainAxisAlignment: MainAxisAlignment.spaceAround,
-        children: List.generate(
-          icones.length,
-          (index) {
-            final selecionado = itemSelecionado == index;
-
-            return GestureDetector(
-              onTap: () {
-                setState(() {
-                  itemSelecionado = index;
-                });
-              },
-              child: AnimatedContainer(
-                duration: const Duration(milliseconds: 200),
-                padding: const EdgeInsets.symmetric(
-                  horizontal: 17,
-                  vertical: 10,
-                ),
-                decoration: BoxDecoration(
-                  color: selecionado
-                      ? vermelho.withOpacity(0.10)
-                      : Colors.transparent,
-                  borderRadius: BorderRadius.circular(13),
-                ),
-                child: Icon(
-                  icones[index],
-                  size: 23,
-                  color: selecionado ? vermelho : cinza,
-                ),
-              ),
-            );
-          },
-        ),
       ),
     );
   }
